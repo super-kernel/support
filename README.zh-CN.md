@@ -123,7 +123,7 @@ bool(true)
 
 ## 文档
 
-开发者文档用完整示例介绍参数规则、其他容器、不依赖 SuperKernel 的用法以及各种错误：[SuperKernel Support](https://github.com/super-kernel/.github/blob/main/docs/components/support.zh-CN.md)。
+开发者文档用完整示例介绍参数规则、其他容器、不依赖 SuperKernel 的用法以及各种错误：[SuperKernel Support](https://github.com/super-kernel/.github/blob/main/docs/zh-CN/components/support.md)。
 
 ## 许可证
 

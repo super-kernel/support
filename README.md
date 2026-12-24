@@ -123,7 +123,7 @@ bool(true)
 
 ## Documentation
 
-The developer documentation describes the argument rules, other containers, use without SuperKernel, and the errors with complete examples: [SuperKernel Support](https://github.com/super-kernel/.github/blob/main/docs/components/support.md).
+The developer documentation describes the argument rules, other containers, use without SuperKernel, and the errors with complete examples: [SuperKernel Support](https://github.com/super-kernel/.github/blob/main/docs/en/components/support.md).
 
 ## License
 
