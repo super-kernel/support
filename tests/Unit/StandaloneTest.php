@@ -44,7 +44,8 @@ final class StandaloneTest extends TestCase
             try {
                 \SuperKernel\Support\make(\stdClass::class);
             } catch (\SuperKernel\Context\Exception\ContainerNotSetException $failure) {
-                if ('The application context has no container.' !== $failure->getMessage()) {
+                // Context owns the rest of its message, which says how to provide a container.
+                if (!str_starts_with($failure->getMessage(), 'The application context has no container.')) {
                     throw new \RuntimeException('Unexpected Context error message.');
                 }
                 exit(0);
