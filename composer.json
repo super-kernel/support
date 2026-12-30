@@ -11,7 +11,8 @@
         "phpunit/phpunit": "^13.4.5",
         "super-kernel/context": "self.version",
         "super-kernel/contract": "self.version",
-        "super-kernel/di": "self.version"
+        "super-kernel/di": "self.version",
+        "super-kernel/testing": "self.version"
     },
     "suggest": {
         "super-kernel/context": "Provides the current application container for container-assisted construction."
