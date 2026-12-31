@@ -10,13 +10,7 @@ use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerExceptionInterface;
 use ReflectionException;
 use RuntimeException;
-use SuperKernel\Annotator\AnnotationCollector;
-use SuperKernel\Annotator\Model\AttributeMetadata;
-use SuperKernel\Annotator\Model\PackageAnnotations;
-use SuperKernel\Attribute\Definer;
 use SuperKernel\Context\ApplicationContext;
-use SuperKernel\Di\Container;
-use SuperKernel\Di\Definer\ClassDefiner;
 use SuperKernel\Support\Tests\Fixture\AlternateDependencyInterface;
 use SuperKernel\Support\Tests\Fixture\DefaultedService;
 use SuperKernel\Support\Tests\Fixture\DefaultedUnionService;
@@ -32,6 +26,7 @@ use SuperKernel\Support\Tests\Fixture\UnloadableDependency;
 use SuperKernel\Support\Tests\Fixture\UnloadableDependencyService;
 use SuperKernel\Support\Tests\Fixture\UnresolvableService;
 use SuperKernel\Support\Tests\Fixture\UntypedService;
+use SuperKernel\Testing\TestContainer;
 use Throwable;
 
 use function class_exists;
@@ -150,6 +145,7 @@ final class MakeTest extends TestCase
         self::fail('The lookup failure must propagate.');
     }
 
+    /** @throws ReflectionException When the test container cannot be created */
     public function testKeepsTheLoadFailureOfAParameterTypeAsTheCause(): void
     {
         self::assertFalse(class_exists(UnloadableDependency::class, false));
@@ -160,13 +156,7 @@ final class MakeTest extends TestCase
                 throw $failure;
             }
         };
-        ApplicationContext::setContainer(new Container(new AnnotationCollector([
-            new PackageAnnotations('super-kernel/di', null, [
-                ClassDefiner::class => [
-                    new AttributeMetadata(new Definer()),
-                ],
-            ], [], []),
-        ])));
+        ApplicationContext::setContainer(TestContainer::create([]));
         spl_autoload_register($loader, true, true);
 
         try {
