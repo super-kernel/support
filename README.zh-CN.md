@@ -96,7 +96,7 @@ var_dump($json === $text, $json->formatter === $text->formatter);
 
 ```bash
 skernel build
-php bin/report.php
+skernel php bin/report.php
 ```
 
 它会打印：
